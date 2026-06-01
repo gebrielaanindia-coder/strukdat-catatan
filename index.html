@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman Struktur Data — Gebriela</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161f;
+    --surface2: #1a1e2a;
+    --border: #252a38;
+    --accent: #7c6af7;
+    --accent2: #4ecdc4;
+    --accent3: #f7c26a;
+    --text: #e8eaf2;
+    --text-muted: #6b7280;
+    --code-bg: #0a0c10;
+    --code-border: #1e2436;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HEADER === */
+  header {
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #0f1219 0%, var(--bg) 100%);
+    position: relative;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  /* === NAV GRID === */
+  .nav-wrapper {
+    padding: 1.5rem 1.5rem 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .nav-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nav-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--accent); }
+  .nav-btn:hover::before { opacity: 0.08; }
+  .nav-btn.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(124,106,247,0.08);
+  }
+  .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  /* === MAIN CONTENT === */
+  .content-area {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  .topic-page { display: none; }
+  .topic-page.visible { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === TOPIC HEADER === */
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .topic-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .topic-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .topic-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  /* === SECTIONS === */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 0.9rem 1.2rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-header .dot {
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .section-body {
+    padding: 1.2rem;
+  }
+
+  /* === TYPOGRAPHY === */
+  .section-body p, .section-body li {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #c5c9d8;
+  }
+  .section-body ul, .section-body ol {
+    padding-left: 1.4rem;
+  }
+  .section-body ul li, .section-body ol li {
+    margin-bottom: 0.3rem;
+  }
+  .section-body p + p { margin-top: 0.7rem; }
+  .section-body h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 1rem 0 0.5rem;
+  }
+  .section-body h3:first-child { margin-top: 0; }
+  .highlight {
+    color: var(--accent3);
+    font-weight: 600;
+  }
+
+  /* === CODE BLOCKS === */
+  .code-wrap {
+    margin: 1rem 0;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--code-border);
+  }
+  .code-wrap:first-child { margin-top: 0; }
+  .code-header {
+    background: #0e111a;
+    padding: 0.4rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--code-border);
+  }
+  .code-lang {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: #3d4766;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .copy-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    color: #3d4766;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    transition: color 0.15s;
+    letter-spacing: 0.05em;
+  }
+  .copy-btn:hover { color: var(--accent2); }
+  .copy-btn.copied { color: var(--accent2); }
+  pre {
+    background: var(--code-bg);
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0;
+  }
+  code {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: #a8b3d8;
+  }
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .st { color: #c3e88d; }
+  .cm { color: #546070; font-style: italic; }
+  .nb { color: #f78c6c; }
+  .op { color: #89ddff; }
+
+  /* === TABLE === */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin: 0.8rem 0;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+  td {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border);
+    color: #c5c9d8;
+    background: var(--code-bg);
+  }
+  tr:hover td { background: var(--surface2); }
+
+  /* === INFO CARDS === */
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin: 0.8rem 0;
+  }
+  .card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.9rem 1rem;
+  }
+  .card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .card p {
+    font-size: 0.82rem !important;
+    color: #9ba3c0 !important;
+    line-height: 1.55 !important;
+  }
+
+  /* === INTRO PAGE === */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+    transform-origin: left;
+  }
+  .intro-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .intro-card:hover::before { transform: scaleX(1); }
+  .intro-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .intro-card-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .intro-card-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  /* === LATIHAN BOX === */
+  .latihan-box {
+    background: rgba(247,194,106,0.04);
+    border: 1px solid rgba(247,194,106,0.2);
+    border-radius: 5px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+  }
+  .latihan-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a4055; }
+
+  @media (max-width: 600px) {
+    .nav-btn { font-size: 0.65rem; padding: 0.4rem 0.7rem; }
+    .topic-title { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Catatan Kuliah</div>
+  <h1>Rangkuman <span>Struktur Data</span></h1>
+  <p>Gebriela &nbsp;·&nbsp; Python Implementation Notes</p>
+</header>
+
+<div class="nav-wrapper">
+  <div class="nav-label">▸ Pilih Topik</div>
+  <div class="nav-grid">
+    <button class="nav-btn active" onclick="showTopic('intro', this)">🏠 Intro</button>
+    <button class="nav-btn" onclick="showTopic('stack', this)">📚 Stack</button>
+    <button class="nav-btn" onclick="showTopic('queue', this)">🔄 Queue</button>
+    <button class="nav-btn" onclick="showTopic('infix', this)">➗ Infix/Prefix/Postfix</button>
+    <button class="nav-btn" onclick="showTopic('sorting', this)">↕️ Sorting</button>
+    <button class="nav-btn" onclick="showTopic('searching', this)">🔍 Searching</button>
+    <button class="nav-btn" onclick="showTopic('hashing', this)"># Hashing</button>
+    <button class="nav-btn" onclick="showTopic('mergesort', this)">🔀 Merge Sort</button>
+    <button class="nav-btn" onclick="showTopic('quicksort', this)">⚡ Quick Sort</button>
+    <button class="nav-btn" onclick="showTopic('countingsort', this)">🔢 Counting Sort</button>
+    <button class="nav-btn" onclick="showTopic('linkedlist', this)">🔗 Linked List</button>
+    <button class="nav-btn" onclick="showTopic('tree', this)">🌳 Tree</button>
+  </div>
+</div>
+
+<div class="content-area">
+
+<!-- ============================================================ INTRO -->
+<div id="intro" class="topic-page visible">
+  <div class="topic-header">
+    <div class="topic-icon">📖</div>
+    <div>
+      <div class="topic-title">Rangkuman Materi Struktur Data</div>
+      <div class="topic-subtitle">Struktur data merupakan cara programmer untuk merepresentasikan suatu data, dan memudahkan programmer untuk menyelesaikan permasalahan. Pilih topik di bawah untuk memulai belajar.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Linear Structure</div>
+    <div class="section-body">
+      <p>Linear Structure merupakan struktur data sederhana dimana ketika data ditambahkan maka data tersebut berada pada posisi relatif terhadap data yang lain dari struktur data tersebut. Linear structure ini memiliki dua buah ujung. Dua buah ujung ini memiliki beberapa istilah seperti <span class="highlight">left-right</span>, <span class="highlight">front-rear</span>, ataupun <span class="highlight">top-bottom</span>.</p>
+      <p>Terdapat beberapa struktur data yang termasuk pada linear structure ini:</p>
+      <ul>
+        <li>Stacks</li>
+        <li>Queues</li>
+        <li>Lists</li>
+      </ul>
+      <p>Ketiga jenis struktur data tersebut berbeda dalam penambahan atau penghapusan suatu data. Misalkan, suatu struktur data hanya diperbolehkan menghapus data pada salah satu ujung, sedangkan pada struktur data lain, penghapusan data dapat dilakukan pada kedua ujung.</p>
+    </div>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-card" onclick="showTopicByName('stack')"><div class="intro-card-icon">📚</div><div class="intro-card-name">Stack</div><div class="intro-card-desc">LIFO — Last In First Out. Penambahan & penghapusan hanya di satu ujung (top).</div></div>
+    <div class="intro-card" onclick="showTopicByName('queue')"><div class="intro-card-icon">🔄</div><div class="intro-card-name">Queue</div><div class="intro-card-desc">FIFO — First In First Out. Data pertama masuk adalah yang pertama keluar.</div></div>
+    <div class="intro-card" onclick="showTopicByName('infix')"><div class="intro-card-icon">➗</div><div class="intro-card-name">Infix/Prefix/Postfix</div><div class="intro-card-desc">Ekspresi aritmatik dan konversi antar notasinya menggunakan stack.</div></div>
+    <div class="intro-card" onclick="showTopicByName('sorting')"><div class="intro-card-icon">↕️</div><div class="intro-card-name">Sorting</div><div class="intro-card-desc">Bubble, Selection, Insertion Sort — mengurutkan data ascending/descending.</div></div>
+    <div class="intro-card" onclick="showTopicByName('searching')"><div class="intro-card-icon">🔍</div><div class="intro-card-name">Searching</div><div class="intro-card-desc">Linear Search & Binary Search untuk menemukan data dalam kumpulan.</div></div>
+    <div class="intro-card" onclick="showTopicByName('hashing')"><div class="intro-card-icon">#</div><div class="intro-card-name">Hashing</div><div class="intro-card-desc">Teknik penyimpanan data menggunakan fungsi hash dan penanganan collision.</div></div>
+    <div class="intro-card" onclick="showTopicByName('mergesort')"><div class="intro-card-icon">🔀</div><div class="intro-card-name">Merge Sort</div><div class="intro-card-desc">Divide and conquer — bagi, urutkan, gabung kembali.</div></div>
+    <div class="intro-card" onclick="showTopicByName('quicksort')"><div class="intro-card-icon">⚡</div><div class="intro-card-name">Quick Sort</div><div class="intro-card-desc">Pivot-based divide and conquer sorting algorithm.</div></div>
+    <div class="intro-card" onclick="showTopicByName('countingsort')"><div class="intro-card-icon">🔢</div><div class="intro-card-name">Counting Sort</div><div class="intro-card-desc">Non-comparison sort — menghitung kemunculan setiap elemen.</div></div>
+    <div class="intro-card" onclick="showTopicByName('linkedlist')"><div class="intro-card-icon">🔗</div><div class="intro-card-name">Linked List</div><div class="intro-card-desc">Kumpulan node yang saling terhubung dengan pointer.</div></div>
+    <div class="intro-card" onclick="showTopicByName('tree')"><div class="intro-card-icon">🌳</div><div class="intro-card-name">Tree</div><div class="intro-card-desc">Struktur data hierarki dengan root, parent, child, dan leaf.</div></div>
+  </div>
+</div>
+
+<!-- ============================================================ STACK -->
+<div id="stack" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">📚</div>
+    <div>
+      <div class="topic-title">Stack</div>
+      <div class="topic-subtitle">LIFO — Last In First Out · Penambahan & penghapusan hanya di satu ujung (top)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Stack</div>
+    <div class="section-body">
+      <p>Stacks adalah satu struktur data dimana penambahan dan penghapusan data, hanya dapat dilakukan pada satu ujung yang sama, atau yang biasa dikenal dengan istilah <span class="highlight">top</span>.</p>
+      <p>Semakin data jauh berada dari posisi top, maka data tersebut diindikasikan berada di stack lebih lama dibandingkan dengan data yang berada dekat pada data di posisi top.</p>
+      <p>Jika terdapat data baru yang ditambahkan di stack, maka data ini pulalah yang akan dihapus ketika terdapat proses penghapusan data. Konsep ini dikenal dengan nama <span class="highlight">LIFO — Last In First Out</span>.</p>
+      <p><strong>Contoh:</strong> Tumpukan buku — jika kita ingin mengambil buku, maka buku yang dapat kita ambil adalah buku yang berada di posisi teratas. Jika ingin mengambil buku yang berada di posisi paling bawah, maka kita harus mengambil buku-buku yang berada di posisi atasnya terlebih dahulu.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Operasi pada Stacks</div>
+    <div class="section-body">
+      <ul>
+        <li><code>stack()</code> — inisialisasi stack yang kosong</li>
+        <li><code>push(data)</code> — penambahan data baru pada posisi top dari stack</li>
+        <li><code>pop()</code> — penghapusan data yang terdapat di posisi top dari stack. Return value dari fungsi ini adalah data yang dihapus dari stack tersebut</li>
+        <li><code>peek()</code> — informasi data yang terletak pada posisi top</li>
+        <li><code>isEmpty()</code> — untuk memeriksa apakah stack dalam keadaan kosong</li>
+        <li><code>size()</code> — informasi jumlah data yang terdapat pada stack</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi Dasar</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def stack():
+    return []
+
+def isEmpty(s):
+    return len(s) == 0
+
+def push(s, data):
+    s.append(data)
+
+def pop(s):
+    if not isEmpty(s):
+        return s.pop()
+
+def main():
+    data = stack()
+
+    isEmpty(data)
+
+    push(data, 100)
+    push(data, 23)
+    push(data, 34)
+
+    pop(data)
+
+    push(data, 56)
+
+    pop(data)
+
+    print(data)
+
+main()</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Latihan — Reverse Word</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">✏️ Latihan 1</div>
+        <p>Buat function untuk 'reverse word' dengan menggunakan konsep stacks, misalkan kata <code>'stacks'</code> menjadi <code>'skcats'</code></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def reverseWord(word):
+        dataStack=stack()
+        for ch in word:
+            push(dataStack,ch)
+        temp=''
+        while not(isEmpty(dataStack)):
+            temp=temp+pop(dataStack)
+        return temp
+print(reverseWord("stacks"))
+print(reverseWord("aku"))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi — Delimiter Matching</div>
+    <div class="section-body">
+      <p>Parentheses sering digunakan untuk urutan penyelesaian dalam persamaan Matematika, seperti contoh berikut:</p>
+      <p><code>P = 5 x (4 + 5) / ((3 + 2) x (10 - 8))</code></p>
+      <p>Terkadang parentheses yang ditulis tidak lengkap, sehingga diperlukan algoritma untuk pemeriksaan parentheses atau secara umum delimiter, yaitu <code>{ }</code>, <code>[ ]</code>, dan <code>( )</code>.</p>
+      <h3>Algoritma Pengecekan</h3>
+      <ul>
+        <li>Baca setiap karakter yang terdapat pada suatu string matematika</li>
+        <li>Jika karakter adalah kurung buka, maka masukkan dalam stack</li>
+        <li>Jika karakter adalah kurung tutup:
+          <ul>
+            <li>Jika stack dalam keadaan empty → jumlah kurung tutup lebih banyak daripada kurung buka</li>
+            <li>Jika stack tidak empty → pop stack, dan cocokkan karakter hasil pop dengan kurung tutup</li>
+          </ul>
+        </li>
+        <li>Jika semua karakter telah terbaca dan stack masih terisi → jumlah kurung buka lebih banyak</li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def checkParentheses(strMat):
+    data=stack()
+    for ch in strMat:
+        if ch=='(':
+            push(data,ch)
+        elif ch==')':
+            if isEmpty(data):
+                return 'kelebihan kurung tutup'
+            else:
+                pop(data)
+    if isEmpty(data):
+        return True
+    else:
+        return 'Kelebihan kurung buka'
+checkParentheses('5 x (4 + 5) / (3 + 2) x (10 - 8))')</code></pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def checkParentheses(strMat):
+    data=stack()
+    for ch in strMat:
+        if ch=='(':
+            push(data,ch)
+        elif ch==')':
+            if isEmpty(data):
+                return 'kelebihan kurung tutup'
+            else:
+                pop(data)
+    if isEmpty(data):
+        return True
+    else:
+        return 'Kelebihan kurung buka'
+
+a='5 x (4 + 5) / (3 + 2) x (10 - 8))'
+'300' in a</code></pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Berikut adalah fungsi untuk pengecekan kurung pada suatu string matematika
+def parenthesesCheck(strMath):
+    kurung={')':'(','}':'{',']':'['}
+    kurungBuka=kurung.values()
+    kurungTutup=kurung.keys()
+    temp=stack()
+    matched=True
+    for ch in strMath:
+        if ch in kurungBuka: # if ch in kurung.values()
+            push(temp,ch)
+        if ch in kurungTutup: #if ch in kurung.keys()
+            if isEmpty(temp):
+                return 'Kelebihan kurung Tutup'
+            else:
+                tempKurung=pop(temp)
+                if tempKurung==kurung[ch]:
+                    matched=matched and True
+                else:
+                    matched=matched and False
+    if not(isEmpty(temp)):
+        return 'Kelebihan Kurung Buka'
+    if matched==True:
+        return 'OK'
+    else:
+        return 'Tidak Cocok kurungnya'
+    
+parenthesesCheck('[5 x (4 + 5)} / (3 + 2) x (10 - 8)')</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi — Konversi Desimal ke Biner</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def stack():
+    return []
+
+def push(s, data):
+    s.append(data)
+
+def pop(s):
+    return s.pop()
+
+def isEmpty(s):
+    return s == []
+
+def size(s):
+    return len(s)
+    
+def convertBinary(num):
+    temp=stack()
+    divNum=num
+    while divNum>0:
+        push(temp,divNum%2)
+        divNum=divNum//2
+    tempStr=''
+    for i in range(size(temp)):
+        tempStr=tempStr+str(pop(temp))
+    return tempStr
+    
+print(convertBinary(25))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Parentheses Check — Versi Lengkap</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def paranthesesCheck(strMath):
+    operandStack=stack()
+    lenMath=len(strMath)
+    openOperand='({['
+    closeOperand=')}]'
+    i=0
+    Matched=True;
+    while i<(lenMath):
+        if strMath[i] in openOperand:
+            push(operandStack,strMath[i])
+        elif strMath[i] in closeOperand:
+            if not (isEmpty(operandStack)):
+                top=pop(operandStack)
+                if openOperand.index(top)==closeOperand.index(strMath[i]):
+                    Matched=Matched and True
+                else:
+                    Matched=Matched and False
+                    print ('Kurung Buka dan Kurang Tutup tidak Cocok')
+            else:
+                Matched=Matched and False
+                print('Jumlah Kurung Tutup lebih banyak')
+        i=i+1
+    if not(isEmpty(operandStack)):
+        Matched=False
+        print('Jumlah Kurung Buka Lebih banyak')
+    return(Matched)
+a='5 x (4 + 5) / ((3 + 2) x (10 - 8)'
+isMatched=paranthesesCheck(a)
+print(isMatched)</code></pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>paranthesesCheck('5 x (4 + 5) / ((3 + 2) x (10 - 8))')</code></pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>paranthesesCheck('5 x (4 + 5} / ((3 + 2) x (10 - 8))')</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Buat program stack sederhana menggunakan Python dengan operasi push, pop, tampilkan isi stack. Tambahkan data: 10, 20, 30 kemudian hapus 1 data terakhir.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>stack = []
+
+# Push
+stack.append(10)
+stack.append(20)
+stack.append(30)
+
+print("Isi stack :", stack)
+
+# Pop
+stack.pop()
+
+print("Stack setelah pop :", stack)</code></pre>
+      </div>
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 2</div>
+        <p>Buat program Stack untuk: Menambahkan data "A", "B", "C" → Menghapus 1 data → Menampilkan isi stack</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>stack = []
+
+stack.append("A")
+stack.append("B")
+stack.append("C")
+
+print("Stack awal :", stack)
+
+stack.pop()
+
+print("Stack setelah pop :", stack)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ QUEUE -->
+<div id="queue" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🔄</div>
+    <div>
+      <div class="topic-title">Queue</div>
+      <div class="topic-subtitle">FIFO — First In First Out · Data pertama masuk adalah yang pertama keluar</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Queue</div>
+    <div class="section-body">
+      <p>Queue adalah struktur data yang menggunakan prinsip <span class="highlight">FIFO (First In First Out)</span>. Artinya, data yang masuk pertama akan keluar pertama.</p>
+      <h3>Contoh Nyata</h3>
+      <ul>
+        <li>Antrian kasir</li>
+        <li>Antrian printer</li>
+        <li>Antrian tiket</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Operasi pada Queues</div>
+    <div class="section-body">
+      <ul>
+        <li><code>queue()</code> — inisialisasi struktur data queue kosong</li>
+        <li><code>enqueue(data)</code> — penambahan data baru pada queue</li>
+        <li><code>dequeue()</code> — penghapusan data</li>
+        <li><code>isEmpty()</code> — pengecekan apakah queue dalam keadaan kosong</li>
+        <li><code>size()</code> — informasi jumlah data yang terdapat pada queue</li>
+        <li><code>rear()</code> — melihat angka paling belakang</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi Queue Lengkap</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>queue = []
+
+# enqueue
+def enqueue(data):
+    queue.append(data)
+    print(data, "ditambahkan")
+
+# dequeue
+def dequeue():
+    if len(queue) == 0:
+        print("Queue kosong")
+    else:
+        keluar = queue.pop(0)
+        print(keluar, "dihapus")
+
+# front
+def front():
+    if len(queue) == 0:
+        print("Queue kosong")
+    else:
+        print("Front:", queue[0])
+
+# rear
+def rear():
+    if len(queue) == 0:
+        print("Queue kosong")
+    else:
+        print("Rear:", queue[-1])
+
+# isEmpty
+def isEmpty():
+    if len(queue) == 0:
+        print("Queue kosong")
+    else:
+        print("Queue tidak kosong")
+
+# size
+def size():
+    print("Jumlah data:", len(queue))
+
+# display
+def display():
+    print("Isi queue:", queue)
+
+# penggunaan
+enqueue(10)
+enqueue(20)
+enqueue(30)
+
+display()
+
+front()
+
+rear()
+
+size()
+
+dequeue()
+
+display()
+
+isEmpty()</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Fungsi Queue dengan List</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def createQueue():
+    q=[]
+    return (q)
+def enqueue(q,data):
+    q.insert(0,data)
+    return(q)
+def dequeue(q):
+    data=q.pop()
+    return(data)
+def isEmpty(q):
+    return (q==[])
+def size(q):
+    return (len(q))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi — Permainan Ular Naga</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def ularNaga(nama, hitungan):
+    gameQueue = createQueue()
+    for namaAnak in nama:
+        enqueue(gameQueue,namaAnak)
+    print('Peserta Permainan=',gameQueue)
+    while size(gameQueue) > 1:
+        for i in range(hitungan):
+            enqueue(gameQueue,dequeue(gameQueue))
+            print('hitungan ke-',i,'=',gameQueue)
+        dequeue(gameQueue)
+        print('Peserta Permainan=',gameQueue)
+    return dequeue(gameQueue)
+
+ularNaga(['andi','rita','sari','anton','rafa','diana','zaki'],2)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Buat program Queue untuk: Menambahkan data 1, 2, 3 → Menghapus data pertama → Menampilkan queue</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>queue = []
+
+queue.append(1)
+queue.append(2)
+queue.append(3)
+
+print("Queue awal :", queue)
+
+queue.pop(0)
+
+print("Queue akhir :", queue)</code></pre>
+      </div>
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 2</div>
+        <p>Buat program Queue untuk: Menambahkan "Andi", "Budi", "Citra" → Menghapus satu data → Menampilkan hasil queue</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>queue = []
+
+queue.append("Andi")
+queue.append("Budi")
+queue.append("Citra")
+
+print("Queue awal :", queue)
+
+queue.pop(0)
+
+print("Queue akhir :", queue)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ INFIX -->
+<div id="infix" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">➗</div>
+    <div>
+      <div class="topic-title">Ekspresi Aritmatik: Infix, Prefix, Postfix</div>
+      <div class="topic-subtitle">Notasi aritmatik dan konversinya menggunakan Stack</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian</div>
+    <div class="section-body">
+      <p>Ekspresi aritmatik yang sering ditemui adalah operasi aritmatik <span class="highlight">infix</span>. Pada operasi aritmatik infix ini, operator (+,-,*,/, dll) berada diantara dua buah operand (bilangan). Ekspressi aritmatik ini dapat dengan mudah diselesaikan ketika tidak ada ambiguitas, seperti: <code>A + B</code>, <code>A * X</code>, <code>A − B + C</code>.</p>
+      <p>Akan tetapi, ekspresi aritmatik ini akan sulit diselesaikan jika terjadi ambiguitas, seperti: <code>A + B * C</code>. Ambiguitas ini dapat diatasi dengan konsep <span class="highlight">operator precedence</span>.</p>
+      <p>Tanda <code>( )</code> tidaklah diperlukan pada ekspresi aritmatik prefix dan postfix. Pada ekspresi aritmatik <span class="highlight">prefix</span>, operator mendahului operand, sedangkan ekspresi aritmatik <span class="highlight">postfix</span>, operator ditulis setelah operand.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Algoritma Konversi Infix ke Postfix</div>
+    <div class="section-body">
+      <ol>
+        <li>Buat struktur data stack untuk menampung operator</li>
+        <li>Baca ekspresi aritmatik dari kiri ke kanan tiap token:
+          <ul>
+            <li>Jika token yang dibaca adalah <strong>operand</strong> → masukkan ke dalam output string</li>
+            <li>Jika token adalah <strong>kurung buka</strong> → push ke dalam stack</li>
+            <li>Jika token adalah <strong>kurung tutup</strong> → pop stack semua token sampai ditemukan kurung buka</li>
+            <li>Jika token adalah <strong>operator</strong> → pop operator dengan precedence lebih tinggi/sama, lalu push token operator ke stack</li>
+          </ul>
+        </li>
+        <li>Jika masih terdapat operator pada stack, pop operator yang tersisa ke output string</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Infix to Postfix</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def stack():
+    return []
+def push(s,data):
+    s.append(data)
+def pop(s):
+    return s.pop()
+def isEmpty(s):
+    return s==[]
+def peek(s):
+    return s[-1]
+def precedence(op):
+    if op == '+' or op == '-':
+        return 1
+    elif op == '*' or op =='/':
+        return 2
+    elif op == '^':
+        return 3
+    else:
+        return 0
+def infix_to_posfix(expr):
+    output=""
+    s=stack()
+    for ch in expr:
+        if ch.isalnum ():
+            output+=ch
+        elif ch == '(':
+            push(s,ch)
+        elif ch ==')':
+            while not isEmpty(s) and peek (s)!='(':
+                output+=pop(s)
+                pop(s)
+        else:
+            while not isEmpty(s) and precedence(peek(s))>=precedence(ch):
+                output+=pop(s)
+            push(s,ch)
+    while not isEmpty(s):
+        output+=pop(s)
+        
+    return output
+
+expr= '(a-b)*c'
+print("Infix", expr)
+print("Posfix", infix_to_posfix(expr))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Postfix to Infix</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def postfix_to_infix(expression):
+
+    stack = []
+
+    for char in expression:
+
+        if char.isalnum():
+            stack.append(char)
+
+        else:
+            op2 = stack.pop()
+            op1 = stack.pop()
+
+            temp = "(" + op1 + char + op2 + ")"
+
+            stack.append(temp)
+
+    return stack[0]
+
+exp = "AB+C*"
+
+print(postfix_to_infix(exp))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Infix to Prefix</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def precedence(op):
+    if op in ['+', '-']:
+        return 1
+    if op in ['*', '/']:
+        return 2
+    return 0
+
+def infix_to_prefix(expression):
+    expression = expression[::-1]
+
+    stack = []
+    result = ""
+
+    for char in expression:
+
+        if char.isalnum():
+            result += char
+
+        elif char == ')':
+            stack.append(char)
+
+        elif char == '(':
+            while stack and stack[-1] != ')':
+                result += stack.pop()
+            stack.pop()
+
+        else:
+            while stack and precedence(char) < precedence(stack[-1]):
+                result += stack.pop()
+
+            stack.append(char)
+
+    while stack:
+        result += stack.pop()
+
+    return result[::-1]
+
+exp = "(A+B)*C"
+print(infix_to_prefix(exp))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Prefix to Infix</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def prefix_to_infix(expression):
+
+    stack = []
+
+    for char in reversed(expression):
+
+        if char.isalnum():
+            stack.append(char)
+
+        else:
+            op1 = stack.pop()
+            op2 = stack.pop()
+
+            temp = "(" + op1 + char + op2 + ")"
+
+            stack.append(temp)
+
+    return stack[0]
+
+exp = "*+ABC"
+
+print(prefix_to_infix(exp))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Ubah ekspresi berikut menjadi postfix: <code>A + B * C</code></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def stack():
+    return []
+def push(s,data):
+    s.append(data)
+def pop(s):
+    return s.pop()
+def isEmpty(s):
+    return s==[]
+def peek(s):
+    return s[-1]
+def precedence(op):
+    if op == '+' or op == '-':
+        return 1
+    elif op == '*' or op =='/':
+        return 2
+    elif op == '^':
+        return 3
+    else:
+        return 0
+def infix_to_posfix(expr):
+    output=""
+    s=stack()
+    for ch in expr:
+        if ch.isalnum ():
+            output+=ch
+        elif ch == '(':
+            push(s,ch)
+        elif ch ==')':
+            while not isEmpty(s) and peek (s)!='(':
+                output+=pop(s)
+                pop(s)
+        else:
+            while not isEmpty(s) and precedence(peek(s))>=precedence(ch):
+                output+=pop(s)
+            push(s,ch)
+    while not isEmpty(s):
+        output+=pop(s)
+        
+    return output
+
+expr= 'a+b*c'
+print("Infix", expr)
+print("Posfix", infix_to_posfix(expr))</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SORTING -->
+<div id="sorting" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">↕️</div>
+    <div>
+      <div class="topic-title">Sorting</div>
+      <div class="topic-subtitle">Bubble Sort · Selection Sort · Insertion Sort — mengurutkan data ascending/descending</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Sorting</div>
+    <div class="section-body">
+      <p>Sorting adalah proses mengurutkan data berdasarkan urutan tertentu, misalnya dari nilai terkecil ke terbesar (<span class="highlight">ascending</span>) atau terbesar ke terkecil (<span class="highlight">descending</span>).</p>
+      <h3>Tujuan Sorting</h3>
+      <ul>
+        <li>Mempermudah pencarian data</li>
+        <li>Membuat data lebih terorganisir</li>
+        <li>Meningkatkan efisiensi pengolahan data</li>
+      </ul>
+      <h3>Contoh Data</h3>
+      <p>Sebelum sorting: <code>[34, 12, 25, 9, 18]</code></p>
+      <p>Setelah sorting (ascending): <code>[9, 12, 18, 25, 34]</code></p>
+      <h3>Beberapa Algoritma Sorting</h3>
+      <ul>
+        <li>Bubble Sort</li>
+        <li>Selection Sort</li>
+        <li>Insertion Sort</li>
+        <li>Merge Sort</li>
+        <li>Quick Sort</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> 1. Bubble Sort</div>
+    <div class="section-body">
+      <p>Bubble Sort adalah algoritma pengurutan yang bekerja dengan cara membandingkan dua elemen yang berdekatan dalam sebuah daftar, lalu menukarnya jika urutannya salah. Proses ini dilakukan berulang kali sampai seluruh data tersusun dengan benar.</p>
+      <p>Algoritma ini disebut Bubble Sort karena elemen dengan nilai terbesar (atau terkecil) akan "menggelembung" (bubble) ke posisi akhirnya setelah beberapa kali perbandingan.</p>
+      <h3>Cara Kerja Bubble Sort</h3>
+      <ol>
+        <li>Bandingkan dua elemen yang bersebelahan</li>
+        <li>Jika urutannya salah, tukar posisinya</li>
+        <li>Lanjutkan ke pasangan elemen berikutnya</li>
+        <li>Setelah satu putaran selesai, elemen terbesar akan berada di posisi terakhir</li>
+        <li>Ulangi proses hingga tidak ada lagi pertukaran</li>
+      </ol>
+      <h3>Bubble Sort Ascending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>lst = [5,0,1,10,7,2,5,4,6,9]
+print("Data awal:", lst)
+
+for i in range(len(lst)):
+    for j in range(0, len(lst)-i-1):
+        if lst[j] > lst[j+1]:
+            lst[j], lst[j+1] = lst[j+1], lst[j]
+
+print("Hasil Bubble Sort Ascending:", lst)</code></pre>
+      </div>
+      <h3>Bubble Sort Descending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>lst = [5,0,1,10,7,2,5,4,6,9]
+print("Data awal:", lst)
+
+for i in range(len(lst)):
+    for j in range(0, len(lst)-i-1):
+        if lst[j] < lst[j+1]:
+            lst[j], lst[j+1] = lst[j+1], lst[j]
+
+print("Hasil Bubble Sort Descending:", lst)</code></pre>
+      </div>
+      <h3>Manual Ascending Bubble Sort (dengan iterasi)</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>lst = [5,0,1,10,7,2,5,4,6,9]
+print("Data awal:", lst)
+
+swap = 0
+
+for k in range(1, len(lst)):
+    swapped = False
+    print("\nIterasi ke-", k)
+
+    for i in range(0, len(lst)-k):
+        if lst[i] > lst[i+1]:
+            lst[i], lst[i+1] = lst[i+1], lst[i]
+            swap += 1
+            swapped = True
+
+        print(lst)
+
+    if not swapped:
+        break
+
+print("\nTotal swap:", swap)
+print("Hasil akhir (Ascending):", lst)</code></pre>
+      </div>
+      <h3>Manual Descending Bubble Sort (dengan iterasi)</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>lst = [5,0,1,10,7,2,5,4,6,9]
+print("Data awal:", lst)
+
+swap = 0
+
+for k in range(1, len(lst)):
+    print("\nIterasi ke-", k)
+    swapped = False
+
+    for i in range(0, len(lst)-k):
+        if lst[i] < lst[i+1]:
+            lst[i], lst[i+1] = lst[i+1], lst[i]
+            swap += 1
+            swapped = True
+        
+        print(lst)
+
+    if not swapped:
+        break
+
+print("\nTotal swap:", swap)
+print("Hasil akhir (Descending):", lst)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> 2. Selection Sort</div>
+    <div class="section-body">
+      <p>Selection Sort adalah algoritma pengurutan yang bekerja dengan cara mencari nilai terkecil dari data yang belum terurut, lalu menukarnya dengan posisi pertama pada bagian yang belum terurut.</p>
+      <h3>Cara Kerja</h3>
+      <ol>
+        <li>Cari nilai terkecil dalam daftar</li>
+        <li>Tukar dengan elemen pertama</li>
+        <li>Cari nilai terkecil berikutnya dari sisa data</li>
+        <li>Tukar dengan posisi berikutnya</li>
+        <li>Ulangi sampai semua data terurut</li>
+      </ol>
+      <p>Contoh Data: <code>[29, 10, 14, 37, 13]</code></p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def selection_sort(data):
+    n = len(data)
+    
+    for i in range(n):
+        min_index = i
+        
+        for j in range(i+1, n):
+            if data[j] < data[min_index]:
+                min_index = j
+        
+        data[i], data[min_index] = data[min_index], data[i]
+    
+    return data
+
+
+data = [29, 10, 14, 37, 13]
+hasil = selection_sort(data)
+
+print("Data setelah diurutkan:", hasil)</code></pre>
+      </div>
+      <h3>Selection Sort Ascending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def selection_sort_ascending(data):
+    n = len(data)
+
+    for i in range(n):
+        min_index = i
+
+        for j in range(i+1, n):
+            if data[j] < data[min_index]:
+                min_index = j
+
+        data[i], data[min_index] = data[min_index], data[i]
+
+    return data
+
+
+data = [29, 10, 14, 37, 13]
+print("Ascending:", selection_sort_ascending(data))</code></pre>
+      </div>
+      <h3>Selection Sort Descending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def selection_sort_descending(data):
+    n = len(data)
+
+    for i in range(n):
+        max_index = i
+
+        for j in range(i+1, n):
+            if data[j] > data[max_index]:
+                max_index = j
+
+        data[i], data[max_index] = data[max_index], data[i]
+
+    return data
+
+
+data = [29, 10, 14, 37, 13]
+print("Descending:", selection_sort_descending(data))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> 3. Insertion Sort</div>
+    <div class="section-body">
+      <p>Insertion Sort adalah algoritma pengurutan yang bekerja dengan cara menyisipkan elemen ke posisi yang tepat pada bagian data yang sudah terurut. Algoritma ini mirip seperti mengurutkan kartu saat bermain kartu.</p>
+      <h3>Cara Kerja</h3>
+      <ol>
+        <li>Anggap elemen pertama sudah terurut</li>
+        <li>Ambil elemen berikutnya</li>
+        <li>Bandingkan dengan elemen sebelumnya</li>
+        <li>Geser elemen yang lebih besar</li>
+        <li>Masukkan elemen pada posisi yang benar</li>
+        <li>Ulangi sampai semua data terurut</li>
+      </ol>
+      <h3>Insertion Sort Ascending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def insertion_sort_ascending(data):
+    for i in range(1, len(data)):
+        key = data[i]
+        j = i - 1
+
+        while j >= 0 and key < data[j]:
+            data[j + 1] = data[j]
+            j -= 1
+
+        data[j + 1] = key
+
+    return data
+
+
+data = [8, 3, 5, 2]
+print("Ascending:", insertion_sort_ascending(data))</code></pre>
+      </div>
+      <h3>Insertion Sort Descending</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def insertion_sort_descending(data):
+    for i in range(1, len(data)):
+        key = data[i]
+        j = i - 1
+
+        while j >= 0 and key > data[j]:
+            data[j + 1] = data[j]
+            j -= 1
+
+        data[j + 1] = key
+
+    return data
+
+
+data = [8, 3, 5, 2]
+print("Descending:", insertion_sort_descending(data))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Buat program Python untuk mengurutkan data berikut secara ascending: <code>[9, 3, 7, 1, 5]</code></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Data awal
+data = [9, 3, 7, 1, 5]
+
+# Menampilkan data awal
+print("Data sebelum sorting:")
+print(data)
+
+# Proses sorting manual
+for i in range(len(data)):
+    for j in range(i + 1, len(data)):
+
+        # Tukar jika data lebih besar
+        if data[i] > data[j]:
+            temp = data[i]
+            data[i] = data[j]
+            data[j] = temp
+
+# Menampilkan hasil sorting
+print("\nData setelah sorting:")
+print(data)</code></pre>
+      </div>
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 2</div>
+        <p>Buat program Python untuk mengurutkan data berikut secara descending: <code>[12, 4, 9, 2, 15]</code></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Data awal
+data = [12, 4, 9, 2, 15]
+
+# Menampilkan data awal
+print("Data sebelum sorting:")
+print(data)
+
+# Proses sorting descending
+for i in range(len(data)):
+    for j in range(i + 1, len(data)):
+
+        # Tukar jika data lebih kecil
+        if data[i] < data[j]:
+            temp = data[i]
+            data[i] = data[j]
+            data[j] = temp
+
+# Menampilkan hasil sorting
+print("\nData setelah sorting descending:")
+print(data)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SEARCHING -->
+<div id="searching" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🔍</div>
+    <div>
+      <div class="topic-title">Searching</div>
+      <div class="topic-subtitle">Linear Search · Binary Search — mencari data dalam kumpulan</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Searching</div>
+    <div class="section-body">
+      <p>Searching adalah proses untuk mencari data tertentu di dalam kumpulan data (array, list, database, dll).</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> 1. Linear Search (Sequential Search)</div>
+    <div class="section-body">
+      <p>Metode pencarian dengan mengecek data satu per satu dari awal sampai ketemu.</p>
+      <h3>Ciri-ciri</h3>
+      <ul>
+        <li>Tidak perlu data terurut</li>
+        <li>Sederhana tapi kurang efisien untuk data besar</li>
+      </ul>
+      <h3>Algoritma</h3>
+      <ol>
+        <li>Mulai dari indeks pertama</li>
+        <li>Bandingkan dengan target</li>
+        <li>Jika sama → ditemukan</li>
+        <li>Jika sampai akhir tidak ketemu → tidak ada</li>
+      </ol>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def linear_search(data, target):
+    for i in range(len(data)):
+        if data[i] == target:
+            return i 
+    return -1  
+data = [10, 25, 7, 30, 18]
+hasil = linear_search(data, 30)
+
+print("Ditemukan di index:", hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> 2. Binary Search</div>
+    <div class="section-body">
+      <p>Pencarian cepat pada data yang sudah terurut.</p>
+      <h3>Ciri-ciri</h3>
+      <ul>
+        <li>Data harus sorted</li>
+        <li>Lebih cepat dari linear search</li>
+      </ul>
+      <h3>Algoritma</h3>
+      <ol>
+        <li>Tentukan tengah</li>
+        <li>Bandingkan dengan target</li>
+        <li>Jika lebih kecil → cari kiri</li>
+        <li>Jika lebih besar → cari kanan</li>
+      </ol>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def binary_search(data, target):
+    kiri = 0
+    kanan = len(data) - 1
+
+    while kiri <= kanan:
+        tengah = (kiri + kanan) // 2
+
+        if data[tengah] == target:
+            return tengah
+        elif data[tengah] < target:
+            kiri = tengah + 1
+        else:
+            kanan = tengah - 1
+
+    return -1
+
+data = [2, 4, 6, 8, 10, 12, 14]
+hasil = binary_search(data, 10)
+
+print("Ditemukan di index:", hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Unordered Sequential Search</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def unorderedSequential(arr,cari):
+  ind=0
+  found=False
+  while ind<len(arr) and  not found:
+    if cari == arr[ind]:
+      found=True
+    else:
+      ind=ind+1
+  return found
+arr=[3,6,2,7,4,12,40]
+unorderedSequential(arr,2)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Ordered Sequential Search</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def orderedSequential(arr,cari):
+  ind=0
+  found=False
+  stop=False
+  while ind<len(arr) and  not found and not stop:
+    if cari == arr[ind]:
+      found=True
+    else:
+      if arr [ind] > cari:
+        stop=True
+      else:
+        ind=ind+1
+  return found
+arr=[3,6,7,9,12,15,70]
+orderedSequential(arr,9)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Binary Search — Versi While Loop</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def binarysearch(arr,cari):
+  first = 0
+  last = len(arr)-1
+  found = False
+  while first <= last and not found:
+    midpoint= (first+last)//2
+    if arr [midpoint]==cari:
+      found=True
+    else:
+      if cari < arr[midpoint]:
+        last=midpoint-1
+      else:
+        first=midpoint+1
+  return found
+arr=[3,6,7,9,12,15,70]
+binarysearch(arr,3)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Linear Search — Semua Indeks</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def linearSearch(arr,cari):
+  idx=[]
+  i=0
+  found=False
+  while i<len(arr):
+    if arr[i]==cari:
+      idx.append(i)
+      found=True
+    i=i+1
+  if found==True:
+    return idx
+  else:
+    return "Data Tidak di temukan"
+
+
+arr=[12,5,9,8,1,10,26,5,9,5]
+linearSearch(arr,5)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Binary Search — Versi Rekursif</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def binarysearch(arr,target,awal,akhir):
+  if awal>akhir:
+    print("data tidak ditemukan")
+  else:
+    mid=(awal+akhir)//2
+    print(f"Check index ke:{mid}")
+    if arr[mid]==target:
+      print(f"Data ditemukan pada index: {mid}")
+    elif target>arr[mid]:
+      binarysearch(arr,target,mid+1,akhir)
+    elif target<arr[mid]:
+      binarysearch(arr,target,awal,mid-1)
+
+arr=[20,32,35,40,56,70]
+binarysearch(arr,56,0,len(arr)-1)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Buat program: Jika data tidak terurut → sequential search. Jika data terurut → binary search. Program harus mengecek apakah data terurut dan menggunakan algoritma yang sesuai.<br><br>Data: <code>[12, 5, 9, 8, 1, 10, 26]</code> | Key: <code>10</code> | Status: Tidak Terurut → Sequential Search → Ditemukan pada index ke-5, iterasi: 6</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def cek_urut(arr):
+  for i in range (len(arr)-1):
+    if arr[i]>arr[i+1]:
+      return False
+  return True
+
+def seq_search(arr,key):
+  iterasi=0
+  for i in range (len(arr)):
+    iterasi += 1
+    if arr[i]==key:
+      return i, iterasi
+  return -1, iterasi
+
+def binary_search(arr, key):
+    first = 0
+    last = len(arr) - 1
+    iterasi = 0
+
+    while first <= last:
+        iterasi += 1
+        mid = (first + last) // 2
+        if arr[mid] == key:
+            return mid, iterasi
+        elif key < arr[mid]:
+            last = mid - 1
+        else:
+            first = mid + 1
+    return -1, iterasi
+
+arr = [12, 5, 9, 8, 1, 10, 26]
+key = 10
+
+print("Data:", arr)
+print("Key yang dicari:", key)
+
+if cek_urut(arr):
+    print("Status Data: Terurut")
+    print("Algoritma yang digunakan: Binary Search")
+
+    index, iterasi = binary_search(arr, key)
+
+else:
+    print("Status Data: Tidak Terurut")
+    print("Algoritma yang digunakan: Sequential Search")
+
+    index, iterasi = seq_search(arr, key)
+
+if index != -1:
+    print(f"Data ditemukan pada index ke-{index}")
+else:
+    print("Data tidak ditemukan")
+
+print("Jumlah iterasi:", iterasi)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ HASHING -->
+<div id="hashing" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">#</div>
+    <div>
+      <div class="topic-title">Hashing</div>
+      <div class="topic-subtitle">Fungsi Hash · Collision · Chaining · Open Addressing · Mid Square</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Hashing</div>
+    <div class="section-body">
+      <p>Hashing adalah teknik menyimpan dan mencari data dengan menggunakan fungsi hash untuk menghasilkan alamat/index tertentu.</p>
+      <h3>Contoh Fungsi Hash Sederhana</h3>
+      <p>Fungsi: <code>h(x) = x mod 10</code></p>
+      <p>Data: 27, 45, 12, 33</p>
+      <ul>
+        <li>27 mod 10 = 7</li>
+        <li>45 mod 10 = 5</li>
+        <li>12 mod 10 = 2</li>
+        <li>33 mod 10 = 3</li>
+      </ul>
+      <table>
+        <tr><th>Index</th><th>Data</th></tr>
+        <tr><td>2</td><td>12</td></tr>
+        <tr><td>3</td><td>33</td></tr>
+        <tr><td>5</td><td>45</td></tr>
+        <tr><td>7</td><td>27</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Collision</div>
+    <div class="section-body">
+      <p>Collision terjadi ketika 2 data masuk ke index hash yang sama.</p>
+      <p>Contoh:<br><code>h(15) = 15 mod 7 = 1</code><br><code>h(22) = 22 mod 7 = 1 (tabrakan)</code></p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># ukuran hash table
+size = 7
+
+# membuat hash table kosong
+table = [[] for _ in range(size)]
+
+# fungsi hash
+def hash_function(key):
+    return key % size
+
+# fungsi insert
+def insert(key):
+    index = hash_function(key)
+    table[index].append(key)
+
+# fungsi search
+def search(key):
+    index = hash_function(key)
+
+    if key in table[index]:
+        return index
+
+    return -1
+
+# data
+data = [10,11,12,13,15, 22, 9, 28]
+
+# memasukkan data
+for d in data:
+    insert(d)
+
+# menampilkan hash table
+print(table)
+
+# mencari data
+print("Cari 22 di index:", search(22))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Collision Handling — 1. Chaining (Separate Chaining)</div>
+    <div class="section-body">
+      <p>Setiap index di hash table menyimpan list (linked list). Jika terjadi collision → data ditambahkan ke list di index tersebut (<code>[15, 22, 29]</code>).</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># ukuran hash table
+size = 7
+
+# membuat table kosong
+table = [[] for _ in range(size)]
+
+# fungsi hash
+def hash_function(key):
+    return key % size
+
+# insert data
+def insert(key):
+    index = hash_function(key)
+    table[index].append(key)
+
+# search data
+def search(key):
+    index = hash_function(key)
+
+    if key in table[index]:
+        return index
+    else:
+        return -1
+
+# data
+data = [15, 22, 29]
+
+# memasukkan data
+for d in data:
+    insert(d)
+
+# tampilkan table
+print(table)
+
+# mencari data
+print("22 ditemukan di index:", search(22))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Collision Handling — 2. Open Addressing</div>
+    <div class="section-body">
+      <p>Jika terjadi collision, data tidak disimpan di list, tapi dicari slot kosong lain dalam tabel.</p>
+      <h3>Linear Probing</h3>
+      <p>Jika index sudah penuh → geser ke index berikutnya satu per satu.</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>size = 7
+table = [None] * size
+
+# fungsi hash
+def hash_function(key):
+    return key % size
+
+# insert
+def insert(key):
+    index = hash_function(key)
+
+    while table[index] is not None:
+        index = (index + 1) % size
+
+    table[index] = key
+
+# search
+def search(key):
+    index = hash_function(key)
+    start = index
+
+    while table[index] is not None:
+        if table[index] == key:
+            return index
+
+        index = (index + 1) % size
+
+        if index == start:
+            break
+
+    return -1
+
+# data
+data = [15, 22, 29]
+
+for d in data:
+    insert(d)
+
+print(table)
+
+print("22 ditemukan di index:", search(22))</code></pre>
+      </div>
+      <h3>Quadratic Probing</h3>
+      <p>Jika collision terjadi → loncat dengan jarak kuadrat.</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>size = 7
+table = [None] * size
+
+# hash function
+def hash_function(key):
+    return key % size
+
+# insert
+def insert(key):
+    index = hash_function(key)
+    i = 0
+
+    while table[(index + i*i) % size] is not None:
+        i += 1
+
+    new_index = (index + i*i) % size
+    table[new_index] = key
+
+# search
+def search(key):
+    index = hash_function(key)
+    i = 0
+
+    while table[(index + i*i) % size] is not None:
+        new_index = (index + i*i) % size
+
+        if table[new_index] == key:
+            return new_index
+
+        i += 1
+
+        if i == size:
+            break
+
+    return -1
+
+# data
+data = [15, 22, 29]
+
+for d in data:
+    insert(d)
+
+print(table)
+
+print("22 ditemukan di index:", search(22))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Collision Handling — 3. Mid Square Method</div>
+    <div class="section-body">
+      <p>Mid Square Method adalah metode hashing dengan cara:</p>
+      <ul>
+        <li>Mengkuadratkan key/data</li>
+        <li>Mengambil beberapa digit tengah hasil kuadrat</li>
+        <li>Digit tengah digunakan sebagai index hash</li>
+      </ul>
+      <p>Metode ini digunakan agar distribusi data lebih merata.</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># fungsi mid square hash
+def mid_square_hash(key):
+    # kuadratkan key
+    square = key * key
+
+    # ubah ke string
+    square_str = str(square)
+
+    # cari tengah
+    mid = len(square_str) // 2
+
+    # ambil 1 digit tengah
+    hash_value = int(square_str[mid])
+
+    return hash_value
+
+# contoh data
+data = [25, 12, 36, 47]
+
+# proses hashing
+for d in data:
+    print("Key:", d, "Hash:", mid_square_hash(d))</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal — Chaining Function</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 3</div>
+        <p>Chaining — fungsi penempatan sejumlah data pada hash table. Fungsi chaining ini memiliki argument berupa list data yang akan ditempatkan pada hash table. Penempatan data berdasarkan metode chaining untuk penanganan collusion.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def remainderFunction(data, modulo):
+    return data % modulo
+
+def createHashTable(size):
+    return [[None] for i in range(size)]
+
+def chaining(data, hashTable):
+    modulo = len(hashTable)
+
+    for item in data:
+        slot = remainderFunction(item, modulo)
+
+        if hashTable[slot][0] == None:
+            hashTable[slot][0] = item
+        else:
+            hashTable[slot].append(item)
+
+    return hashTable
+
+a = [54, 26, 93, 17, 77, 31, 44, 55, 20]
+
+hashTable = createHashTable(11)
+hashTable = chaining(a, hashTable)
+print(hashTable)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ MERGE SORT -->
+<div id="mergesort" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🔀</div>
+    <div>
+      <div class="topic-title">Merge Sort</div>
+      <div class="topic-subtitle">Divide and Conquer — bagi, urutkan, gabung kembali</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Merge Sort</div>
+    <div class="section-body">
+      <p>Merge Sort adalah algoritma pengurutan yang menggunakan metode <span class="highlight">Divide and Conquer</span>. Artinya: data dibagi menjadi bagian kecil, setiap bagian diurutkan, lalu digabung kembali menjadi data terurut.</p>
+      <h3>Langkah-Langkah</h3>
+      <ol>
+        <li><strong>Divide</strong> — Membagi array menjadi dua bagian</li>
+        <li><strong>Conquer</strong> — Mengurutkan bagian kecil secara rekursif</li>
+        <li><strong>Combine</strong> — Menggabungkan array menjadi urut</li>
+      </ol>
+      <h3>Contoh</h3>
+      <p>Data: <code>[8, 4, 2, 6]</code></p>
+      <p>Pembagian: <code>[8, 4]</code> <code>[2, 6]</code> → <code>[8]</code> <code>[4]</code> <code>[2]</code> <code>[6]</code></p>
+      <p>Penggabungan: <code>[8][4]</code> → <code>[4, 8]</code> | <code>[2][6]</code> → <code>[2, 6]</code></p>
+      <p>Hasil Akhir: <code>[2, 4, 6, 8]</code></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi Merge Sort</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def merge_sort(data):
+
+    if len(data) > 1:
+
+        # mencari tengah
+        mid = len(data) // 2
+
+        # membagi array
+        left = data[:mid]
+        right = data[mid:]
+
+        # rekursif
+        merge_sort(left)
+        merge_sort(right)
+
+        i = 0
+        j = 0
+        k = 0
+
+        # menggabungkan data
+        while i < len(left) and j < len(right):
+
+            if left[i] < right[j]:
+                data[k] = left[i]
+                i += 1
+            else:
+                data[k] = right[j]
+                j += 1
+
+            k += 1
+
+        # sisa elemen kiri
+        while i < len(left):
+            data[k] = left[i]
+            i += 1
+            k += 1
+
+        # sisa elemen kanan
+        while j < len(right):
+            data[k] = right[j]
+            j += 1
+            k += 1
+
+
+# data
+data = [38, 27, 43, 3, 9, 82, 10]
+
+print("Sebelum:", data)
+
+merge_sort(data)
+
+print("Sesudah:", data)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Merge Sort dengan Print Splitting & Merging</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def merge_sort(a_list):
+    print("Splitting ", a_list)
+    if len(a_list) > 1:
+        mid = len(a_list) // 2
+        left_half = a_list[:mid]
+        right_half = a_list[mid:]
+        merge_sort(left_half)
+        merge_sort(right_half)
+        i = 0 #indeks left half
+        j = 0 #indeks right half
+        k = 0 # indeks hasil merging/sorting
+        while i < len(left_half) and j < len(right_half):
+            if left_half[i] < right_half[j]:
+                a_list[k] = left_half[i]
+                i = i + 1
+            else:
+                a_list[k] = right_half[j]
+                j = j + 1
+                k = k + 1
+        while i < len(left_half):
+            a_list[k] = left_half[i]
+            i = i + 1
+            k = k + 1
+        while j < len(right_half):
+            a_list[k] = right_half[j]
+            j = j + 1
+            k = k + 1
+    print("Merging ", a_list)
+
+a = [38,12,65,22,78,25,83,21,90]
+merge_sort(a)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal — Modifikasi Merge Sort Descending</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Contoh Soal</div>
+        <p>Modifikasilah program Merge Sort agar dapat mengurutkan data secara descending.</p>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Program Awal (Ascending):</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def merge_sort(arr):
+
+    if len(arr) > 1:
+
+        mid = len(arr) // 2
+
+        left = arr[:mid]
+        right = arr[mid:]
+
+        merge_sort(left)
+        merge_sort(right)
+
+        i = j = k = 0
+
+        while i < len(left) and j < len(right):
+
+            if left[i] < right[j]:
+                arr[k] = left[i]
+                i += 1
+
+            else:
+                arr[k] = right[j]
+                j += 1
+
+            k += 1
+
+        while i < len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+
+data = [8, 3, 5, 1, 9]
+
+merge_sort(data)
+
+print(data)</code></pre>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Jawaban (Descending — ubah &lt; menjadi &gt;):</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># jawaban
+
+def merge_sort(arr):
+
+    if len(arr) > 1:
+
+        mid = len(arr) // 2
+
+        left = arr[:mid]
+        right = arr[mid:]
+
+        merge_sort(left)
+        merge_sort(right)
+
+        i = j = k = 0
+
+        while i < len(left) and j < len(right):
+
+            # Diubah menjadi >
+            if left[i] > right[j]:
+                arr[k] = left[i]
+                i += 1
+
+            else:
+                arr[k] = right[j]
+                j += 1
+
+            k += 1
+
+        while i < len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+
+data = [8, 3, 5, 1, 9]
+
+merge_sort(data)
+
+print("Hasil sorting descending:")
+print(data)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ QUICK SORT -->
+<div id="quicksort" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">⚡</div>
+    <div>
+      <div class="topic-title">Quick Sort</div>
+      <div class="topic-subtitle">Pivot-based Divide and Conquer — pilih pivot, partisi, rekursif</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Quick Sort</div>
+    <div class="section-body">
+      <p>Quick Sort adalah algoritma pengurutan yang menggunakan metode <span class="highlight">Divide and Conquer</span>. Quick Sort bekerja dengan cara memilih sebuah <span class="highlight">pivot</span>, membagi data menjadi lebih kecil dan lebih besar dari pivot, kemudian mengurutkan bagian kiri dan kanan secara rekursif.</p>
+      <h3>Langkah-Langkah</h3>
+      <ol>
+        <li><strong>Pilih Pivot</strong> — biasanya elemen pertama, terakhir, atau tengah</li>
+        <li><strong>Partition</strong> — pisahkan data: kecil dan besar dari pivot</li>
+        <li><strong>Rekursif</strong> — urutkan bagian kiri dan kanan</li>
+      </ol>
+      <h3>Contoh</h3>
+      <p>Data: <code>[5, 2, 8, 1]</code> | Pivot: 5</p>
+      <p>Kecil dari 5: <code>[2,1]</code> | Besar dari 5: <code>[8]</code></p>
+      <p>Hasil: <code>[2,1] 5 [8]</code> → Rekursif <code>[2,1]</code> → Pivot: 2 → <code>[1] 2 []</code></p>
+      <p>Hasil Akhir: <code>[1,2,5,8]</code></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi Quick Sort</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def quick_sort(data):
+
+    if len(data) <= 1:
+        return data
+
+    # pivot
+    pivot = data[0]
+
+    # data kecil dari pivot
+    left = []
+
+    # data besar dari pivot
+    right = []
+
+    for x in data[1:]:
+
+        if x < pivot:
+            left.append(x)
+        else:
+            right.append(x)
+
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+
+# data
+data = [38, 27, 43, 3, 9, 82, 10]
+
+print("Sebelum:", data)
+
+hasil = quick_sort(data)
+
+print("Sesudah:", hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Partition Function</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def partition (A,p,q):
+    x=A[p] #pivot=x=a[p]
+    i=p
+    for j in range(p+1, q+1) :
+        if A[j]<=x:
+            i=i+1
+            A[i],A[j]=A[j],A[i]
+        print(A)
+    A[p],A[i]=A[i],A[p]
+    return i
+
+a=[37,83,10,1,45,25,12,90,54]
+partition(a,0,len(a)-1)
+print(a)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Contoh Soal</div>
+        <p>Modifikasilah program Quick Sort agar dapat mengurutkan data <code>[12, 3, 18, 6, 10]</code> kemudian tampilkan data sebelum dan setelah sorting ascending.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def quick_sort(arr):
+
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[len(arr) // 2]
+
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+data = [12, 3, 18, 6, 10]
+
+print("Data sebelum sorting:")
+print(data)
+
+hasil = quick_sort(data)
+
+print("\nData setelah sorting:")
+print(hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ COUNTING SORT -->
+<div id="countingsort" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🔢</div>
+    <div>
+      <div class="topic-title">Counting Sort</div>
+      <div class="topic-subtitle">Non-comparison sort — menghitung kemunculan setiap elemen</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Counting Sort</div>
+    <div class="section-body">
+      <p>Counting Sort adalah algoritma pengurutan yang bekerja dengan cara <span class="highlight">menghitung jumlah kemunculan</span> setiap elemen dalam array.</p>
+      <p>Algoritma ini cocok digunakan jika:</p>
+      <ul>
+        <li>Data berupa bilangan bulat</li>
+        <li>Rentang nilai data tidak terlalu besar</li>
+        <li>Ingin mendapatkan waktu sorting yang cepat</li>
+      </ul>
+      <p>Counting Sort termasuk algoritma <span class="highlight">non-comparison sorting</span> karena tidak membandingkan elemen satu dengan yang lain.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Cara Kerja Counting Sort</div>
+    <div class="section-body">
+      <p>Contoh data: <code>[4, 2, 2, 8, 3, 3, 1]</code></p>
+      <ol>
+        <li>Menentukan nilai terbesar = 8</li>
+        <li>Membuat array count: <code>[0,0,0,0,0,0,0,0,0]</code></li>
+        <li>Menghitung jumlah kemunculan setiap angka:<br>1 muncul 1x, 2 muncul 2x, 3 muncul 2x, 4 muncul 1x, 8 muncul 1x<br>Hasil: <code>[0,1,2,2,1,0,0,0,1]</code></li>
+        <li>Menyusun kembali data secara berurutan → Hasil: <code>[1,2,2,3,3,4,8]</code></li>
+      </ol>
+      <div class="cards-row">
+        <div class="card"><div class="card-title">Kelebihan</div><p>Proses sorting cepat · Tidak menggunakan perbandingan · Stabil (stable sort) · Cocok untuk data integer dengan range kecil</p></div>
+        <div class="card"><div class="card-title">Kekurangan</div><p>Membutuhkan memori tambahan · Tidak cocok untuk range data yang sangat besar · Hanya efektif untuk data integer</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Implementasi Counting Sort</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def counting_sort(arr):
+    max_val = max(arr)
+
+    count = [0] * (max_val + 1)
+
+    for num in arr:
+        count[num] += 1
+
+    sorted_arr = []
+
+    for i in range(len(count)):
+        while count[i] > 0:
+            sorted_arr.append(i)
+            count[i] -= 1
+
+    return sorted_arr
+
+
+data = [4, 2, 2, 8, 3, 3, 1]
+
+hasil = counting_sort(data)
+
+print("Data sebelum sorting:", data)
+print("Data setelah sorting:", hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 1</div>
+        <p>Buatlah program Python menggunakan Counting Sort untuk mengurutkan data <code>[7, 3, 5, 2, 2, 8, 1]</code> secara ascending.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def counting_sort(arr):
+
+    # Menentukan nilai terbesar
+    max_val = max(arr)
+
+    # Membuat array count
+    count = [0] * (max_val + 1)
+
+    # Menghitung jumlah kemunculan setiap angka
+    for num in arr:
+        count[num] += 1
+
+    # Menyusun data yang sudah diurutkan
+    sorted_arr = []
+
+    for i in range(len(count)):
+        while count[i] > 0:
+            sorted_arr.append(i)
+            count[i] -= 1
+
+    return sorted_arr
+
+
+data = [7, 3, 5, 2, 2, 8, 1]
+
+hasil = counting_sort(data)
+
+print("Data setelah sorting :", hasil)</code></pre>
+      </div>
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Soal 2</div>
+        <p>Buatlah program Python menggunakan Counting Sort untuk mengurutkan data <code>[4, 6, 1, 3, 6, 2, 1, 5]</code> kemudian tampilkan data sebelum dan setelah sorting.</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def counting_sort(arr):
+
+    # Menentukan nilai terbesar
+    max_val = max(arr)
+
+    # Membuat array count
+    count = [0] * (max_val + 1)
+
+    # Menghitung frekuensi setiap angka
+    for num in arr:
+        count[num] += 1
+
+    # Menyusun hasil sorting
+    sorted_arr = []
+
+    for i in range(len(count)):
+        while count[i] > 0:
+            sorted_arr.append(i)
+            count[i] -= 1
+
+    return sorted_arr
+
+
+data = [4, 6, 1, 3, 6, 2, 1, 5]
+
+hasil = counting_sort(data)
+
+print("Data sebelum sorting :", data)
+print("Data setelah sorting :", hasil)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ LINKED LIST -->
+<div id="linkedlist" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🔗</div>
+    <div>
+      <div class="topic-title">Linked List</div>
+      <div class="topic-subtitle">Singly · Doubly · Circular — kumpulan node yang saling terhubung dengan pointer</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Linked List</div>
+    <div class="section-body">
+      <p>Linked List adalah struktur data linear yang terdiri dari kumpulan node yang saling terhubung. Setiap node memiliki: <span class="highlight">Data</span> dan <span class="highlight">Pointer/link</span> yang menunjuk ke node berikutnya.</p>
+      <p>Berbeda dengan array, Linked List tidak disimpan secara berurutan di memori.</p>
+      <h3>Struktur Node</h3>
+      <p>Format: <code>[data | next]</code></p>
+      <p>Contoh: <code>[10 | •] → [20 | •] → [30 | None]</code></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Jenis-Jenis Linked List</div>
+    <div class="section-body">
+      <div class="cards-row">
+        <div class="card"><div class="card-title">Singly Linked List</div><p>Node hanya memiliki satu pointer menuju node berikutnya.<br><code>10 → 20 → 30 → None</code></p></div>
+        <div class="card"><div class="card-title">Doubly Linked List</div><p>Node memiliki dua pointer: menuju node berikutnya dan node sebelumnya.<br><code>None ← 10 ⇄ 20 ⇄ 30 → None</code></p></div>
+        <div class="card"><div class="card-title">Circular Linked List</div><p>Node terakhir kembali menunjuk ke node pertama.<br><code>10 → 20 → 30 → (kembali ke 10)</code></p></div>
+      </div>
+      <div class="cards-row" style="margin-top:0.75rem;">
+        <div class="card"><div class="card-title">Kelebihan</div><p>Ukuran data fleksibel · Mudah menambah dan menghapus data · Tidak perlu alokasi memori berurutan</p></div>
+        <div class="card"><div class="card-title">Kekurangan</div><p>Membutuhkan memori tambahan untuk pointer · Akses data lebih lambat · Tidak bisa mengakses data langsung menggunakan index</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Program Singly Linked List — Tambah & Tampilkan</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Membuat class Node
+class Node:
+
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+# Membuat class LinkedList
+class LinkedList:
+
+    def __init__(self):
+        self.head = None
+
+    # Menambahkan node baru
+    def tambah_data(self, data):
+
+        node_baru = Node(data)
+
+        # Jika linked list kosong
+        if self.head is None:
+            self.head = node_baru
+
+        else:
+            current = self.head
+
+            # Menuju node terakhir
+            while current.next:
+                current = current.next
+
+            current.next = node_baru
+
+    # Menampilkan isi linked list
+    def tampilkan(self):
+
+        current = self.head
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("None")
+
+
+# Membuat objek linked list
+ll = LinkedList()
+
+# Menambahkan data
+ll.tambah_data(10)
+ll.tambah_data(20)
+ll.tambah_data(30)
+
+# Menampilkan linked list
+ll.tampilkan()</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Class Node dengan Getter & Setter</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>class node:
+  def __init__(self, data):
+    self.data = data
+    self.next = None
+  def getData(self):
+    return self.data
+  def getNext(self):
+    return self.next
+
+  def setdata(self, databaru):
+    self.data = databaru
+  def setnext(self, nextbaru):
+    self.next = nextbaru</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Class LinkedList Lengkap dengan __str__</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>class linkedlist:
+  #construtcture
+  def __init__(self):
+    self.head = None
+  def isEmpty(self):
+    return self.head == None
+  def addnode(self, data):
+    temp = node(data)
+    temp.setnext(self.head)
+    self.head = temp
+  def __str__(self):
+    current = self.head
+    tmp = ""
+    while current != None:
+      tmp += str(current.getData()) + " "
+      current = current.getNext()
+    tmp = "[" + tmp + "]"
+    return tmp
+
+kereta = linkedlist()
+kereta.isEmpty()
+
+kereta.addnode(40)
+print(kereta.head.getData())
+
+kereta.addnode(20)
+print(kereta.head.getData())
+
+kereta.addnode(45)
+print(kereta.head.getData())
+
+print(kereta)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Contoh Soal</div>
+        <p>Modifikasilah program Linked List agar: Menambahkan data "Andi", "Budi", "Citra" dan Menampilkan isi linked list</p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>class Node:
+
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+
+    def __init__(self):
+        self.head = None
+
+    def tambah_data(self, data):
+
+        node_baru = Node(data)
+
+        if self.head is None:
+            self.head = node_baru
+
+        else:
+            current = self.head
+
+            while current.next:
+                current = current.next
+
+            current.next = node_baru
+
+    def tampilkan(self):
+
+        current = self.head
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("None")
+
+
+ll = LinkedList()
+
+ll.tambah_data("Andi")
+ll.tambah_data("Budi")
+ll.tambah_data("Citra")
+
+ll.tampilkan()</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ TREE -->
+<div id="tree" class="topic-page">
+  <div class="topic-header">
+    <div class="topic-icon">🌳</div>
+    <div>
+      <div class="topic-title">Tree</div>
+      <div class="topic-subtitle">Binary Tree · BST · Traversal Preorder · Inorder · Postorder</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Pengertian Tree</div>
+    <div class="section-body">
+      <p>Tree adalah struktur data <span class="highlight">non-linear</span> yang terdiri dari kumpulan node yang saling terhubung membentuk hierarki.</p>
+      <p>Tree digunakan untuk: Struktur folder komputer · Struktur organisasi · Database · Binary Search Tree · Artificial Intelligence</p>
+      <h3>Visualisasi Struktur</h3>
+      <pre style="background:var(--code-bg);padding:1rem;border-radius:4px;font-family:'Space Mono',monospace;font-size:0.75rem;color:#a8b3d8;border:1px solid var(--code-border);">        A
+       / \
+      B   C
+     / \
+    D   E</pre>
+      <p>A = Root | B dan C = Child dari A | D dan E = Child dari B</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Istilah-Istilah pada Tree</div>
+    <div class="section-body">
+      <div class="cards-row">
+        <div class="card"><div class="card-title">Root</div><p>Node pertama atau node paling atas. Contoh: A</p></div>
+        <div class="card"><div class="card-title">Parent</div><p>Node yang memiliki child. Contoh: A adalah parent dari B dan C</p></div>
+        <div class="card"><div class="card-title">Child</div><p>Node yang berada di bawah parent. Contoh: B dan C adalah child dari A</p></div>
+        <div class="card"><div class="card-title">Leaf</div><p>Node yang tidak memiliki child. Contoh: D, E, C</p></div>
+        <div class="card"><div class="card-title">Edge</div><p>Garis penghubung antar node.</p></div>
+        <div class="card"><div class="card-title">Subtree</div><p>Bagian tree yang menjadi cabang dari node tertentu.</p></div>
+        <div class="card"><div class="card-title">Height</div><p>Jumlah level maksimum pada tree.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Jenis-Jenis Tree</div>
+    <div class="section-body">
+      <h3>1. Binary Tree</h3>
+      <p>Setiap node maksimal memiliki 2 child.</p>
+      <h3>2. Binary Search Tree (BST)</h3>
+      <p>Tree dengan aturan: nilai kiri lebih kecil, nilai kanan lebih besar.</p>
+      <pre style="background:var(--code-bg);padding:0.8rem;border-radius:4px;font-family:'Space Mono',monospace;font-size:0.73rem;color:#a8b3d8;border:1px solid var(--code-border);">       50
+      /  \
+    30    70</pre>
+      <h3>3. Complete Binary Tree</h3>
+      <p>Semua level terisi penuh kecuali level terakhir.</p>
+      <h3>4. Full Binary Tree</h3>
+      <p>Setiap node memiliki 0 atau 2 child.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Traversal pada Tree</div>
+    <div class="section-body">
+      <p>Traversal adalah proses mengunjungi node pada tree.</p>
+      <div class="cards-row">
+        <div class="card"><div class="card-title">Preorder</div><p>Root → Left → Right<br><br>Tree A / B C → Hasil: A B C</p></div>
+        <div class="card"><div class="card-title">Inorder</div><p>Left → Root → Right<br><br>Tree A / B C → Hasil: B A C</p></div>
+        <div class="card"><div class="card-title">Postorder</div><p>Left → Right → Root<br><br>Tree A / B C → Hasil: B C A</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Class BinaryTree</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>class BinaryTree:
+
+    def __init__(self, root):
+        self.key = root
+        self.leftChild = None
+        self.rightChild = None</code></pre>
+      </div>
+      <h3>Method insertLeft()</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def insertLeft(self, new_node):
+
+    if self.leftChild == None:
+        self.leftChild = BinaryTree(new_node)
+
+    else:
+        t = BinaryTree(new_node)
+        t.leftChild = self.leftChild
+        self.leftChild = t</code></pre>
+      </div>
+      <h3>Method insertRight()</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code>def insertRight(self, new_node):
+
+    if self.rightChild == None:
+        self.rightChild = BinaryTree(new_node)
+
+    else:
+        t = BinaryTree(new_node)
+        t.rightChild = self.rightChild
+        self.rightChild = t</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Program Binary Tree — Sederhana</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Membuat class BinaryTree
+class BinaryTree:
+
+    def __init__(self, root):
+        self.key = root
+        self.leftChild = None
+        self.rightChild = None
+
+    def insertLeft(self, new_node):
+
+        if self.leftChild == None:
+            self.leftChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.leftChild = self.leftChild
+            self.leftChild = t
+
+    def insertRight(self, new_node):
+
+        if self.rightChild == None:
+            self.rightChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.rightChild = self.rightChild
+            self.rightChild = t
+
+    def getLeftChild(self):
+        return self.leftChild
+
+    def getRightChild(self):
+        return self.rightChild
+
+    def getRootVal(self):
+        return self.key
+
+
+# Membuat root
+tree = BinaryTree("A")
+
+# Menambahkan child kiri
+tree.insertLeft("B")
+
+# Menambahkan child kanan
+tree.insertRight("C")
+
+# Menampilkan isi tree
+print("Root :", tree.getRootVal())
+
+print("Left Child :",
+      tree.getLeftChild().getRootVal())
+
+print("Right Child :",
+      tree.getRightChild().getRootVal())</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Program Binary Tree — Dengan Sub-Child</div>
+    <div class="section-body">
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Membuat class BinaryTree
+class BinaryTree:
+
+    def __init__(self, root):
+        self.key = root
+        self.leftChild = None
+        self.rightChild = None
+
+    def insertLeft(self, new_node):
+
+        if self.leftChild == None:
+            self.leftChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.leftChild = self.leftChild
+            self.leftChild = t
+
+    def insertRight(self, new_node):
+
+        if self.rightChild == None:
+            self.rightChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.rightChild = self.rightChild
+            self.rightChild = t
+
+    def getLeftChild(self):
+        return self.leftChild
+
+    def getRightChild(self):
+        return self.rightChild
+
+    def getRootVal(self):
+        return self.key
+
+
+# Membuat root
+tree = BinaryTree("A")
+
+# Menambahkan child
+tree.insertLeft("B")
+tree.insertRight("C")
+
+# Menambahkan D ke kiri dari B
+tree.getLeftChild().insertLeft("D")
+
+# Menampilkan hasil
+print("Root :", tree.getRootVal())
+
+print("Left Child :",
+      tree.getLeftChild().getRootVal())
+
+print("Right Child :",
+      tree.getRightChild().getRootVal())
+
+print("Child dari B :",
+      tree.getLeftChild().getLeftChild().getRootVal())</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="dot"></span> Contoh Soal</div>
+    <div class="section-body">
+      <div class="latihan-box">
+        <div class="latihan-label">📝 Contoh Soal</div>
+        <p>Buatlah Binary Tree dengan struktur berikut menggunakan class BinaryTree. Kemudian tampilkan Root, Child kiri, dan Child kanan.</p>
+        <pre style="background:rgba(0,0,0,0.3);padding:0.6rem;border-radius:3px;font-family:'Space Mono',monospace;font-size:0.72rem;color:#a8b3d8;margin-top:0.5rem;">        A
+       / \
+      B   C</pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><code># Membuat class BinaryTree
+class BinaryTree:
+
+    def __init__(self, root):
+        self.key = root
+        self.leftChild = None
+        self.rightChild = None
+
+    def insertLeft(self, new_node):
+
+        if self.leftChild == None:
+            self.leftChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.leftChild = self.leftChild
+            self.leftChild = t
+
+    def insertRight(self, new_node):
+
+        if self.rightChild == None:
+            self.rightChild = BinaryTree(new_node)
+
+        else:
+            t = BinaryTree(new_node)
+            t.rightChild = self.rightChild
+            self.rightChild = t
+
+    def getLeftChild(self):
+        return self.leftChild
+
+    def getRightChild(self):
+        return self.rightChild
+
+    def getRootVal(self):
+        return self.key
+
+
+# Membuat root
+tree = BinaryTree("A")
+
+# Menambahkan child kiri dan kanan
+tree.insertLeft("B")
+tree.insertRight("C")
+
+# Menampilkan isi tree
+print("Root :", tree.getRootVal())
+
+print("Left Child :", tree.getLeftChild().getRootVal())
+
+print("Right Child :", tree.getRightChild().getRootVal())</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content-area -->
+
+<script>
+function showTopic(id, btn) {
+  document.querySelectorAll('.topic-page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showTopicByName(id) {
+  const btns = document.querySelectorAll('.nav-btn');
+  let targetBtn = null;
+  btns.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+      targetBtn = b;
+    }
+  });
+  showTopic(id, targetBtn);
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+</script>
+</body>
+</html>
